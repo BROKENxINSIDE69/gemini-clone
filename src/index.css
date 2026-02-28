@@ -1,7 +1,7 @@
 /* ------------------------------------------------------
-   FONT IMPORT
+   FONT IMPORT — Google Sans fallback to Inter
 ------------------------------------------------------ */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* ------------------------------------------------------
    RESET + BASE STYLES
@@ -10,7 +10,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Outfit', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -21,8 +20,9 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #1f1f1f; /* Slightly softer than pure black */
+  font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #0e0e10;
+  color: #e3e3e8;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   line-height: 1.6;
@@ -30,14 +30,14 @@ body {
 
 /* Remove ugly outlines but keep accessibility */
 *:focus-visible {
-  outline: 2px solid #0055cc;
+  outline: 2px solid #4285f4;
   outline-offset: 2px;
 }
 
 /* Text selection color */
 ::selection {
-  background: #d3e3fd;
-  color: #0b57d0;
+  background: rgba(66, 133, 244, 0.3);
+  color: #fff;
 }
 
 /* ------------------------------------------------------
@@ -51,11 +51,11 @@ body {
 }
 
 /* ------------------------------------------------------
-   SCROLLBAR (WEBKIT) – subtle Gemini-like
+   SCROLLBAR (WEBKIT) — Subtle dark scrollbar
 ------------------------------------------------------ */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -63,14 +63,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #dfe4ea;
-  border-radius: 5px;
-  border: 2px solid transparent; /* Creates padding effect */
-  background-clip: content-box;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c7cdd5;
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: rgba(255, 255, 255, 0.2);
 }

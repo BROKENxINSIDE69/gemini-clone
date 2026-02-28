@@ -1,165 +1,264 @@
 /* ------------------------------------------------------
-   SIDEBAR LAYOUT
+   SIDEBAR — Dark Gemini Theme
 ------------------------------------------------------ */
 .sidebar {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #f0f4f9;
-  padding: 24px 12px;
-  /* Removed border and shadow to match Gemini's cleaner look */
-}
-
-/* ------------------------------------------------------
-   ICONS
------------------------------------------------------- */
-.sidebar img {
-  width: 20px;
-  height: 20px;
-  display: block;
-  cursor: pointer;
+  background-color: #1e1f20;
+  padding: 16px 8px;
+  overflow: hidden;
+  position: relative;
 }
 
 /* ------------------------------------------------------
    TOP SECTION
 ------------------------------------------------------ */
-.sidebar .top {
+.sidebar-top {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  overflow: hidden;
 }
 
-.sidebar .menu {
+.sidebar-menu-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #aab0b7;
   cursor: pointer;
   transition: background-color 0.2s;
-  margin-left: 4px;
-  /* Slight alignment fix */
+  margin: 0 auto 4px;
+  flex-shrink: 0;
 }
 
-.sidebar .menu:hover {
-  background-color: #e2e6eb;
+.sidebar-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 /* ------------------------------------------------------
    NEW CHAT BUTTON
 ------------------------------------------------------ */
-.sidebar .new-chat {
-  margin-top: 48px;
-  display: inline-flex;
+.sidebar-new-chat {
+  display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
-  background-color: #dde3ea;
-  /* Slightly darker than sidebar bg */
+  padding: 12px 14px;
+  background-color: rgba(255, 255, 255, 0.08);
   border-radius: 24px;
-  /* Pill shape */
+  border: none;
   font-size: 14px;
   font-weight: 500;
-  color: #444746;
+  color: #c4c7c5;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 140px;
-  justify-content: flex-start;
+  margin: 8px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.sidebar .new-chat:hover {
-  background-color: #dbe1e7;
-  /* Subtle darken on hover */
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  /* Very subtle lift */
+.sidebar-new-chat:hover {
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
-.sidebar .new-chat img {
-  width: 20px;
-  height: 20px;
-  opacity: 0.7;
+.sidebar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
 }
 
 /* ------------------------------------------------------
    RECENT CHATS
 ------------------------------------------------------ */
-.sidebar .recent {
+.sidebar-recent {
   display: flex;
   flex-direction: column;
-  margin-top: 24px;
+  flex: 1;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.sidebar-recent-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8e9196;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 14px 4px;
+}
+
+.sidebar-search {
+  padding: 4px 8px;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e3e3e8;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.sidebar-search input::placeholder {
+  color: #6b6f75;
+}
+
+.sidebar-search input:focus {
+  border-color: #4285f4;
+}
+
+.sidebar-recent-list {
   flex: 1;
   overflow-y: auto;
-  /* Scrollbar hiding for cleaner look, or custom thin one */
+  position: relative;
+  padding-bottom: 40px;
   scrollbar-width: thin;
-  scrollbar-color: #dfe4ea transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
 }
 
-.sidebar .recent-title {
-  margin-top: 20px;
-  margin-bottom: 12px;
-  margin-left: 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #1f1f1f;
+.sidebar-recent-fade {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, #1e1f20);
+  pointer-events: none;
 }
 
-.sidebar .recent-entry {
+/* ------------------------------------------------------
+   CHAT ENTRY
+------------------------------------------------------ */
+.sidebar-entry {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  border-radius: 20px;
-  /* Pill shape entries */
-  color: #1f1f1f;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  color: #c4c7c5;
   cursor: pointer;
   font-size: 14px;
-  transition: background-color 0.1s;
-  margin-bottom: 2px;
-  text-decoration: none;
-  overflow: hidden;
+  transition: background-color 0.15s;
+  position: relative;
   white-space: nowrap;
+  overflow: hidden;
 }
 
-.sidebar .recent-entry:hover {
-  background-color: #dde3ea;
+.sidebar-entry:hover {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
-.sidebar .recent-entry.active {
-  background-color: #c2e7ff;
-  /* Gemini active blue highlight */
-  color: #001d35;
+.sidebar-entry.active {
+  background-color: rgba(66, 133, 244, 0.15);
+  color: #c2e7ff;
 }
 
-.sidebar .recent-entry p {
+.sidebar-entry.pinned {
+  border-left: 2px solid #4285f4;
+}
+
+.sidebar-entry-icon {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.sidebar-entry-text {
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 180px;
+}
+
+/* Actions - appear on hover */
+.sidebar-entry-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e1f20;
+  padding-left: 4px;
+}
+
+.sidebar-entry:hover .sidebar-entry-actions {
+  opacity: 1;
+}
+
+.sidebar-entry-actions button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #8e9196;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.sidebar-entry-actions button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #e3e3e8;
 }
 
 /* ------------------------------------------------------
    BOTTOM SECTION
 ------------------------------------------------------ */
-.sidebar .bottom {
+.sidebar-bottom {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  /* Tighter gap */
+  gap: 2px;
+  flex-shrink: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.sidebar .bottom-item {
+.sidebar-bottom-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 16px;
-  border-radius: 20px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: none;
+  background: transparent;
+  color: #8e9196;
   cursor: pointer;
-  color: #1f1f1f;
   font-size: 14px;
-  transition: background-color 0.1s;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
 }
 
-.sidebar .bottom-item:hover {
-  background-color: #dde3ea;
+.sidebar-bottom-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #c4c7c5;
+}
+
+/* ------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------ */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 260px !important;
+  }
 }

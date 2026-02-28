@@ -1,37 +1,39 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import './Lightbox.css';
 
-// items: optional array of { src, name }
-export default function Lightbox ({ src, alt, items, initialIndex = 0, onClose, downloadName }) {
+export default function Lightbox({ src, alt, items, initialIndex = 0, onClose, downloadName }) {
   const [index, setIndex] = useState(initialIndex || 0);
+
+  // Normalize items
+  const normalized = useMemo(() => {
+    if (items && items.length) return items;
+    if (src) return [{ src, name: downloadName || alt }];
+    return [];
+  }, [items, src, downloadName, alt]);
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') setIndex((i) => i + 1);
-      if (e.key === 'ArrowLeft') setIndex((i) => i - 1);
+      if (e.key === 'ArrowRight') setIndex((i) => Math.min(i + 1, normalized.length - 1));
+      if (e.key === 'ArrowLeft') setIndex((i) => Math.max(i - 1, 0));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
-  // Normalize items: if `items` passed use it, otherwise create single-item from src
-  const normalized = items && items.length ? items : (src ? [{ src, name: downloadName || alt }] : []);
-  if (!normalized || normalized.length === 0) return null;
-
-  // clamp index
-  const idx = Math.max(0, Math.min(index, normalized.length - 1));
+  }, [onClose, normalized.length]);
 
   useEffect(() => {
     setIndex(initialIndex || 0);
   }, [initialIndex, src, items]);
 
   const next = useCallback(() => setIndex((i) => Math.min(i + 1, normalized.length - 1)), [normalized.length]);
-  const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), [normalized.length]);
+  const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), []);
 
+  if (!normalized.length) return null;
+
+  const idx = Math.max(0, Math.min(index, normalized.length - 1));
   const current = normalized[idx];
-  const currentSrc = current.src;
+  const currentSrc = current.data || current.src;
   const name = current.name || currentSrc;
 
   const isDataUrl = typeof currentSrc === 'string' && currentSrc.startsWith('data:');
@@ -48,7 +50,9 @@ export default function Lightbox ({ src, alt, items, initialIndex = 0, onClose, 
           {isVideo && <video controls src={currentSrc} className="lightbox-video" />}
           {!isImage && !isAudio && !isVideo && (
             <div className="lightbox-file-card">
-              <div className="lightbox-file-icon">📄</div>
+              <div className="lightbox-file-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+              </div>
               <div className="lightbox-file-name">{name}</div>
               <a className="lightbox-download" href={currentSrc} download={name || ''}>Download</a>
             </div>
@@ -57,9 +61,13 @@ export default function Lightbox ({ src, alt, items, initialIndex = 0, onClose, 
 
         <div className="lightbox-actions">
           <div className="lightbox-nav">
-            <button onClick={prev} disabled={idx === 0} aria-label="Previous">◀</button>
+            <button onClick={prev} disabled={idx === 0} aria-label="Previous">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
             <span className="lightbox-counter">{idx + 1} / {normalized.length}</span>
-            <button onClick={next} disabled={idx === normalized.length - 1} aria-label="Next">▶</button>
+            <button onClick={next} disabled={idx === normalized.length - 1} aria-label="Next">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
           <div className="lightbox-controls">
             <a className="lightbox-download" href={currentSrc} download={name || ''}>Download</a>
